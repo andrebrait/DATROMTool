@@ -1,6 +1,6 @@
 # DATROMTool — architecture & domain notes
 
-Scope: the routed home for architecture/domain detail (the thin `CLAUDE.md` no longer holds
+Scope: the routed home for architecture/domain detail (`AGENTS.md` does not hold
 it). Load when: working on module structure, the DAT pipeline, filtering/sorting, archive I/O,
 or No-Intro name parsing. Reference doc — read the section you need.
 

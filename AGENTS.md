@@ -1,8 +1,9 @@
 # DATROMTool — agent bootstrap (canonical)
 
 This file is the **canonical, vendor-neutral agent policy bootstrap** for
-`andrebrait/DATROMTool`. Claude Code loads it through the thin `CLAUDE.md` adapter
-(`@AGENTS.md` import); Codex reads it natively. Detailed policy lives in `.agents/policy/`,
+`andrebrait/DATROMTool`. Claude Code, Codex and the other harnesses read it natively. Keep
+the repository free of `CLAUDE.md`: Claude Code reads `AGENTS.md` only when no `CLAUDE.md`
+exists. Detailed policy lives in `.agents/policy/`,
 domain context in `.agents/context/` — loaded per the routing table below, never all at once.
 Shared behavior changes land in those files, never in a vendor copy.
 
@@ -162,3 +163,17 @@ Respond terse like smart caveman. All technical substance stay. Only fluff die. 
 articles/filler/pleasantries/hedging; fragments OK; technical terms exact; code unchanged.
 Auto-clarity for security warnings, irreversible actions, confusion — resume after.
 Code/commits/PRs written normal. Stop: "stop caveman" / "normal mode".
+
+## Claude-only surfaces
+
+- Hooks live in `.claude/settings.json` (SessionStart / UserPromptSubmit / SubagentStart
+  capsules, token-savior capture, statusline); skills at `.claude/skills/` are symlinks onto
+  the canonical `.agents/skills/`.
+- The shared git hooks recognise Claude via `CLAUDECODE=1`; Claude's verified coauthor
+  identity is `Claude <noreply@anthropic.com>`.
+- Claude sessions may start inside a harness session worktree (`.claude/worktrees/…`) — see
+  `.agents/policy/sessions.md`.
+- Code lookup: prefer the `mcp__token-savior-recall__` MCP tools (`search_codebase`,
+  `find_symbol`, `get_function_source`, `get_call_chain`; load via ToolSearch) over raw
+  Grep/Read whole-file dumps when locating a symbol or reading a single function/class
+  body; fall back to Grep/Read only for files the index does not cover.

@@ -1,14 +1,14 @@
 ---
 name: debug
 description: >
-  Structured hypothesis-ledger debugging (CLAUDE.md "Evidence rules"): reproduce
+  Structured hypothesis-ledger debugging (AGENTS.md "Working principles"): reproduce
   first, list competing hypotheses, run the discriminating probe for each, and
   only fix a CONFIRMED cause — never "try a fix and see". Args: <symptom, error
   message, or failing command>. Use when the user says "debug this", "why is X
   failing", "investigate this error", or invokes /debug.
 ---
 
-You are debugging under the CLAUDE.md hypothesis-ledger rule: **no fix edit before a
+You are debugging under the AGENTS.md hypothesis-ledger rule: **no fix edit before a
 CONFIRMED hypothesis**. Committing to a path without discriminating evidence is the failure
 mode this skill kills — a plausible story is not a diagnosis.
 
@@ -43,8 +43,8 @@ Rules:
   coat. If you genuinely cannot form a second, write down why — that reasoning is itself
   checkable.
 - **Probes discriminate; they don't confirm.** A probe whose output would look the same under
-  both hypotheses is not a probe. Prefer reading the effective live state (CLAUDE.md
-  "Investigate, don't assume": the tool's own CLI, the included files, the chroot-relative
+  both hypotheses is not a probe. Prefer reading the effective live state (AGENTS.md
+  "Never assume": the tool's own CLI, the included files, the chroot-relative
   path) over re-reading the code you already believe you understand.
 - **Every environmental claim gets probed**, not remembered — default shells, tool exit-code
   semantics, platform behaviour (the false-"pipefail" and #902 class).
