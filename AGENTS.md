@@ -130,7 +130,7 @@ one-line status marker `<emoji> ***ID***(***#PR***): ***Title***` (~28 chars; ðŸ
 Every review bot (Codex reads this section natively) applies these rules to a pull request:
 
 - **Do not review:** `**/*.md`, `.agents/**`, `.claude/**`, `.codex/**`, `test-data/**`
-  fixtures, and generated output (`target/**`, `.codegraph/**`).
+  fixtures, and generated output (`target/**`).
 - **Read docs on demand only:** open `.agents/policy/coding.md`,
   `.agents/context/lang-<java|shell>.md`, or `.agents/policy/testing.md` only when a
   changed line needs that convention; never comment on documentation outside the diff.
