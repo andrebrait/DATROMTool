@@ -220,6 +220,13 @@ on-request review bot. It applies `AGENTS.md` § "Code Review Rules" and tags fi
   TIMEOUT → unavailable; the adversarial review carries the review step.
 - Triage its findings like any other source (below). Never ask Codex to fix them.
 
+### Leveret (automatic, advisory)
+
+Where enabled on the base repository, Leveret reviews eligible PRs automatically. Confirm
+the app's bot login and check the reviewed commit against the current head in the normal
+PR watch. No review request or quota check is needed. Triage its findings like Codex
+findings. A missing review follows the existing external-review rules below.
+
 ### Finding intake — enumerate everything
 
 Reconcile the branch first: fetch and **fast-forward** the local head to the remote
